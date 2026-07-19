@@ -72,7 +72,9 @@ every visitor, on every device.
   anything sensitive behind it, and consider real login (e.g. a proper
   username/password with hashing, or a service like Clerk/Auth0) before this
   becomes a serious business.
-- Product photos are sent as base64 text inside the JSON body, which is why
-  `server.js` raises Express's body-size limit to 8mb. For a bigger catalog
-  with many photos, switching to real file uploads (e.g. Cloudinary's free
-  tier) will be lighter than storing images as text in MongoDB.
+- Each product can now hold **multiple photos** (drag to reorder in the owner
+  panel — the first one is the cover shown on cards). They're sent as base64
+  text inside the JSON body, which is why `server.js` raises Express's
+  body-size limit to 20mb. For a bigger catalog with lots of photos per item,
+  switching to real file uploads (e.g. Cloudinary's free tier) will be
+  lighter than storing images as text in MongoDB.
