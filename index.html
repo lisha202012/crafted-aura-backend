@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Aura — Handmade Bracelets</title>
+<meta name="description" content="Crafted Aura — handmade beaded and braided bracelets, made one bead at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS — Crafted Aura
+   Palette: jewel-box, not bubblegum. Warm ivory base, deep berry
+   + plum for depth, lilac for lift, antique gold for the "charm".
+============================================================ */
+:root{
+  --cream:      #FBF3EC;
+  --cream-2:    #FFFDFB;
+  --blush:      #FBDCE2;
+  --blush-soft: #FCE9EC;
+  --berry:      #C2185B;
+  --berry-dark: #93123f;
+  --plum:       #34172E;
+  --plum-soft:  #6b4f66;
+  --lilac:      #B08AD1;
+  --lilac-soft: #E3D4F0;
+  --gold:       #D9A441;
+  --gold-soft:  #F1DBA6;
+
+  --display: 'Fraunces', serif;
+  --body: 'Plus Jakarta Sans', sans-serif;
+  --script: 'Caveat', cursive;
+
+  --radius: 22px;
+  --shadow-soft: 0 14px 40px rgba(147, 18, 63, 0.10);
+  --shadow-lift: 0 22px 50px rgba(147, 18, 63, 0.18);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--body);
+  background:var(--cream);
+  color:var(--plum);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; }
+::selection{ background:var(--berry); color:#fff; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+button, .btn{ font-family:var(--body); cursor:pointer; }
+
+/* ---------- eyebrow / bead label ---------- */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:12.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--berry-dark);
+  margin-bottom:14px;
+}
+.eyebrow .beads{ display:inline-flex; gap:4px; }
+.eyebrow .beads span{
+  width:6px; height:6px; border-radius:50%;
+  display:inline-block;
+}
+.eyebrow .beads span:nth-child(1){ background:var(--berry); }
+.eyebrow .beads span:nth-child(2){ background:var(--gold); }
+.eyebrow .beads span:nth-child(3){ background:var(--lilac); }
+
+/* ---------- section rhythm ---------- */
+section{ padding:110px 8%; position:relative; }
+.section-head{ text-align:center; max-width:640px; margin:0 auto 54px; }
+.section-head h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(30px, 4vw, 44px);
+  color:var(--plum);
+  line-height:1.15;
+}
+.section-head h2 em{
+  font-style:italic; color:var(--berry); font-weight:500;
+}
+.section-head p{ margin-top:14px; color:var(--plum-soft); font-size:16.5px; line-height:1.6; }
+
+/* reveal-on-scroll */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.show{ opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   HEADER
+============================================================ */
+header{
+  position:fixed; top:0; left:0; width:100%; z-index:999;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 8%;
+  background:rgba(251,243,236,0.75);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid rgba(147,18,63,0.08);
+  transition:padding .3s var(--ease), box-shadow .3s var(--ease);
+}
+header.scrolled{ padding:12px 8%; box-shadow:0 8px 30px rgba(147,18,63,0.08); }
+
+.logo{
+  display:flex; align-items:center; gap:9px;
+  font-family:var(--display); font-style:italic; font-weight:600;
+  font-size:24px; color:var(--plum); text-decoration:none; letter-spacing:.01em;
+}
+.logo .strand{ display:flex; gap:3px; }
+.logo .strand span{ width:7px; height:7px; border-radius:50%; }
+.logo .strand span:nth-child(1){ background:var(--berry); }
+.logo .strand span:nth-child(2){ background:var(--gold); }
+.logo .strand span:nth-child(3){ background:var(--lilac); }
+
+nav{ display:flex; align-items:center; gap:2px; }
+nav a{
+  position:relative;
+  text-decoration:none; color:var(--plum); font-weight:600; font-size:14.5px;
+  padding:10px 16px; border-radius:30px; transition:color .3s;
+}
+nav a:hover{ color:var(--berry); }
+nav a.active{ color:var(--berry-dark); }
+nav a.active::after{
+  content:""; position:absolute; left:50%; bottom:4px; width:5px; height:5px;
+  background:var(--berry); border-radius:50%; transform:translateX(-50%);
+}
+.nav-cta{
+  background:var(--berry); color:#fff !important; padding:11px 22px !important;
+  box-shadow:0 8px 20px rgba(194,24,91,.28);
+}
+.nav-cta:hover{ background:var(--berry-dark) !important; color:#fff !important; }
+
+.burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px; }
+.burger span{ width:24px; height:2px; background:var(--plum); border-radius:2px; }
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  padding:168px 8% 90px;
+  display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;
+  position:relative;
+}
+.hero-text .eyebrow{ opacity:0; animation:riseIn .7s var(--ease) .1s forwards; }
+.hero-text h1{
+  font-family:var(--display); font-weight:600; font-size:clamp(38px, 5vw, 62px);
+  line-height:1.08; color:var(--plum);
+  opacity:0; animation:riseIn .8s var(--ease) .22s forwards;
+}
+.hero-text h1 .accent{
+  font-family:var(--script); font-weight:600; color:var(--berry);
+  font-size:1.18em; padding:0 2px; display:inline-block;
+}
+.hero-text p{
+  margin:22px 0 32px; font-size:17.5px; line-height:1.7; color:var(--plum-soft); max-width:460px;
+  opacity:0; animation:riseIn .8s var(--ease) .34s forwards;
+}
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:riseIn .8s var(--ease) .46s forwards; }
+
+@keyframes riseIn{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+.btn-primary{
+  background:var(--berry); color:#fff; border:none; padding:16px 32px; border-radius:40px;
+  font-weight:700; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 14px 30px rgba(194,24,91,.3); transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .3s;
+}
+.btn-primary:hover{ transform:translateY(-4px); box-shadow:0 20px 38px rgba(194,24,91,.4); background:var(--berry-dark); }
+
+.btn-secondary{
+  background:transparent; color:var(--plum); border:1.5px solid rgba(52,23,46,.18); padding:16px 30px;
+  border-radius:40px; font-weight:700; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  transition:.3s var(--ease);
+}
+.btn-secondary:hover{ border-color:var(--berry); color:var(--berry-dark); background:#fff; }
+
+.hero-trust{
+  margin-top:38px; display:flex; gap:26px; opacity:0; animation:riseIn .8s var(--ease) .56s forwards;
+}
+.hero-trust div{ font-family:var(--display); font-weight:600; font-size:22px; color:var(--berry-dark); }
+.hero-trust span{ display:block; font-size:12px; color:var(--plum-soft); font-weight:600; margin-top:2px; }
+
+/* hero visual: generative bead bracelets floating on a soft blob */
+.hero-visual{ position:relative; height:520px; }
+.hero-blob{
+  position:absolute; inset:0; margin:auto; width:440px; height:440px;
+  background:radial-gradient(circle at 32% 28%, var(--blush-soft), var(--blush) 55%, transparent 78%);
+  border-radius:44% 56% 62% 38% / 48% 42% 58% 52%;
+  animation:blobMove 12s ease-in-out infinite;
+}
+@keyframes blobMove{
+  0%,100%{ border-radius:44% 56% 62% 38% / 48% 42% 58% 52%; transform:rotate(0deg) scale(1); }
+  50%{ border-radius:58% 42% 40% 60% / 44% 58% 42% 56%; transform:rotate(8deg) scale(1.03); }
+}
+.bracelet-float{ position:absolute; filter:drop-shadow(0 18px 26px rgba(147,18,63,.18)); }
+.bracelet-float.b1{ width:230px; top:8%; left:6%; animation:bob 6s ease-in-out infinite; }
+.bracelet-float.b2{ width:180px; bottom:10%; right:2%; animation:bob 7s ease-in-out infinite .8s; }
+.bracelet-float.b3{ width:150px; bottom:2%; left:20%; animation:bob 5.5s ease-in-out infinite 1.4s; }
+@keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-3deg); } 50%{ transform:translateY(-16px) rotate(3deg); } }
+
+.loose-bead{ position:absolute; border-radius:50%; opacity:.85; animation:bob 4.5s ease-in-out infinite; }
+
+/* ============================================================
+   BRAID DIVIDER — signature motif (friendship-bracelet chevron)
+============================================================ */
+.braid{ width:100%; height:42px; overflow:hidden; }
+.braid svg{ width:100%; height:100%; display:block; }
+.braid path{
+  stroke-dasharray:1400; stroke-dashoffset:1400;
+  transition:stroke-dashoffset 1.6s var(--ease);
+}
+.braid.show path{ stroke-dashoffset:0; }
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about{ background:var(--blush-soft); }
+.about-wrap{ max-width:760px; margin:0 auto; text-align:center; }
+.about-wrap p{ font-size:18px; line-height:1.85; color:var(--plum-soft); }
+.about-wrap p + p{ margin-top:16px; }
+
+/* ============================================================
+   FEATURES (charm cards)
+============================================================ */
+.features{ background:var(--cream-2); }
+.feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1080px; margin:0 auto; }
+.feature-card{
+  background:#fff; border-radius:var(--radius); padding:42px 30px; text-align:center;
+  box-shadow:var(--shadow-soft); border:1px solid rgba(147,18,63,.05);
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  position:relative;
+}
+.feature-card::before{
+  content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+  width:20px; height:20px; border-radius:50%; background:var(--gold-soft); border:3px solid var(--cream-2);
+}
+.feature-card:hover{ transform:translateY(-10px); box-shadow:var(--shadow-lift); }
+.feature-card .icon-ring{
+  width:66px; height:66px; border-radius:50%; margin:0 auto 20px;
+  display:flex; align-items:center; justify-content:center; font-size:28px;
+  background:linear-gradient(145deg, var(--blush), var(--blush-soft));
+}
+.feature-card h3{ font-family:var(--display); font-weight:600; font-size:20px; margin-bottom:10px; }
+.feature-card p{ color:var(--plum-soft); font-size:15px; line-height:1.65; }
+
+/* ============================================================
+   COLLECTION
+============================================================ */
+.collection{ background:var(--cream); }
+.search-row{
+  max-width:480px; margin:0 auto 46px; position:relative;
+}
+.search-row svg{ position:absolute; left:20px; top:50%; transform:translateY(-50%); width:17px; height:17px; opacity:.5; }
+#search{
+  width:100%; padding:15px 20px 15px 48px; border-radius:40px; border:1.5px solid rgba(52,23,46,.12);
+  background:#fff; font-family:var(--body); font-size:15px; outline:none; transition:.3s;
+}
+#search:focus{ border-color:var(--berry); box-shadow:0 0 0 4px rgba(194,24,91,.1); }
+
+.filter-row{ display:flex; justify-content:center; gap:10px; margin-bottom:44px; flex-wrap:wrap; }
+.chip{
+  border:1.5px solid rgba(52,23,46,.14); background:#fff; color:var(--plum-soft); font-weight:700;
+  font-size:13px; padding:9px 20px; border-radius:30px; transition:.25s;
+}
+.chip:hover{ border-color:var(--berry); color:var(--berry-dark); }
+.chip.active{ background:var(--plum); border-color:var(--plum); color:#fff; }
+
+.category-block{ max-width:1200px; margin:0 auto 56px; }
+.category-block:last-child{ margin-bottom:0; }
+.category-title{
+  font-family:var(--display); font-weight:600; font-size:23px; color:var(--plum); margin-bottom:24px;
+  display:flex; align-items:center; gap:10px;
+}
+.category-title .count{ font-family:var(--body); font-size:11.5px; font-weight:700; background:var(--blush); color:var(--berry-dark); padding:3px 11px; border-radius:20px; }
+.empty-state{ text-align:center; color:var(--plum-soft); padding:50px 0; font-size:15px; }
+
+.product-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; max-width:1200px; margin:0 auto; }
+.card-media img{ width:100%; height:180px; object-fit:cover; border-radius:14px; background:#fff; }
+.card-desc{ color:var(--plum-soft); font-size:13.5px; line-height:1.55; margin-bottom:12px; }
+
+.card{
+  background:#fff; border-radius:var(--radius); overflow:hidden; text-align:center;
+  box-shadow:var(--shadow-soft); transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+  border:1px solid rgba(147,18,63,.05); display:flex; flex-direction:column;
+}
+.card:hover{ transform:translateY(-9px); box-shadow:var(--shadow-lift); }
+.card-media{
+  background:linear-gradient(160deg, var(--blush-soft), var(--cream-2));
+  padding:36px 20px 24px; position:relative;
+}
+.card-slide-dots{
+  position:absolute; bottom:10px; left:50%; transform:translateX(-50%);
+  display:flex; gap:5px; z-index:2;
+}
+.card-slide-dots span{
+  width:6px; height:6px; border-radius:50%; background:rgba(52,23,46,.25); transition:.3s;
+}
+.card-slide-dots span.active{ background:var(--berry); width:16px; border-radius:4px; }
+.card-media .tag{
+  position:absolute; top:16px; right:16px; background:#fff; color:var(--berry-dark);
+  font-family:var(--script); font-weight:700; font-size:20px; padding:2px 14px 4px;
+  border-radius:14px; box-shadow:var(--shadow-soft); transform:rotate(4deg);
+}
+.card-media svg{ width:100%; max-width:170px; margin:0 auto; }
+.card-body{ padding:22px 20px 26px; flex:1; display:flex; flex-direction:column; }
+.card-body .kind{ font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--lilac); font-weight:700; margin-bottom:6px; }
+.card-body h3{ font-family:var(--display); font-weight:600; font-size:19px; margin-bottom:8px; }
+.card-body .price{ color:var(--berry-dark); font-weight:800; font-size:19px; margin-bottom:16px; }
+.card-body button{
+  margin-top:auto; border:none; background:var(--plum); color:#fff; padding:13px 0; border-radius:30px;
+  font-weight:700; font-size:14px; transition:.3s;
+}
+.card-body button:hover{ background:var(--berry); }
+
+/* ============================================================
+   REVIEWS
+============================================================ */
+.reviews{ background:var(--lilac-soft); }
+.review-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:1080px; margin:0 auto; }
+.review-card{
+  background:#fff; border-radius:var(--radius); padding:32px 28px; box-shadow:var(--shadow-soft);
+  transition:transform .35s var(--ease);
+}
+.review-card:hover{ transform:translateY(-6px); }
+.stars{ color:var(--gold); letter-spacing:3px; font-size:15px; margin-bottom:14px; }
+.review-card p{ color:var(--plum-soft); line-height:1.7; font-size:15px; }
+.reviewer{ margin-top:18px; display:flex; align-items:center; gap:10px; }
+.reviewer .avatar{
+  width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-weight:600; color:#fff; font-size:15px;
+}
+.reviewer .who{ font-weight:700; font-size:14px; }
+.reviewer .where{ font-size:12px; color:var(--plum-soft); }
+
+/* ============================================================
+   INSTAGRAM / SOCIAL
+============================================================ */
+.social{ background:var(--plum); color:#fff; text-align:center; }
+.social .section-head h2{ color:#fff; }
+.social .section-head h2 em{ color:var(--gold-soft); }
+.social .section-head p{ color:rgba(255,255,255,.7); }
+.social-btns{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+.social-pill{
+  display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--plum);
+  background:#fff; padding:15px 30px; border-radius:40px; font-weight:700; font-size:14.5px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.social-pill:hover{ transform:translateY(-4px); box-shadow:0 16px 30px rgba(0,0,0,.25); }
+.social-pill.ig{ background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); color:#fff; }
+.social-pill.yt{ background:#fff; color:var(--plum); }
+.social-pill svg{ width:18px; height:18px; }
+
+/* ============================================================
+   CONTACT + FOOTER
+============================================================ */
+.contact{ background:var(--cream-2); text-align:center; }
+.contact-links{ display:flex; flex-direction:column; gap:14px; align-items:center; max-width:340px; margin:0 auto; }
+.contact-links a{
+  text-decoration:none; color:var(--plum); font-weight:600; font-size:15.5px;
+  display:flex; align-items:center; gap:10px; transition:.3s;
+}
+.contact-links a:hover{ color:var(--berry-dark); }
+.contact-links svg{ width:18px; height:18px; color:var(--berry); flex-shrink:0; }
+
+footer{
+  background:var(--plum); color:rgba(255,255,255,.65); text-align:center; padding:34px 8% 28px; font-size:13.5px;
+}
+footer .foot-logo{ font-family:var(--display); font-style:italic; color:#fff; font-size:18px; margin-bottom:8px; }
+
+/* back to top */
+#topBtn{
+  position:fixed; bottom:26px; right:26px; width:50px; height:50px; border:none; border-radius:50%;
+  background:var(--berry); color:#fff; font-size:18px; cursor:pointer; display:none; align-items:center; justify-content:center;
+  box-shadow:0 10px 25px rgba(194,24,91,.4); z-index:900; transition:transform .3s, background .3s;
+}
+#topBtn:hover{ background:var(--berry-dark); transform:translateY(-4px); }
+
+/* ============================================================
+   OWNER / ADMIN PANEL
+============================================================ */
+.admin-toggle{
+  position:fixed; bottom:26px; left:26px; width:50px; height:50px; border-radius:50%; border:none;
+  background:var(--plum); color:#fff; font-size:19px; z-index:900; box-shadow:0 10px 25px rgba(52,23,46,.35);
+  display:flex; align-items:center; justify-content:center; transition:transform .35s var(--ease), background .3s;
+}
+.admin-toggle:hover{ background:var(--berry-dark); transform:translateY(-4px) rotate(25deg); }
+
+.admin-overlay{
+  display:none; position:fixed; inset:0; background:rgba(52,23,46,.6); backdrop-filter:blur(4px);
+  z-index:10000; align-items:flex-start; justify-content:center; padding:50px 16px; overflow-y:auto;
+}
+.admin-overlay.open{ display:flex; }
+.admin-panel{
+  background:#fff; width:100%; max-width:660px; border-radius:26px; padding:32px 30px 40px; position:relative; animation:popIn .3s var(--ease);
+}
+.admin-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
+.admin-head h3{ font-family:var(--display); font-weight:600; font-size:24px; }
+.admin-head .close{ font-size:26px; cursor:pointer; color:var(--plum-soft); line-height:1; }
+.admin-sub{ color:var(--plum-soft); font-size:13px; margin-bottom:26px; }
+
+.admin-form label{ display:block; font-weight:700; font-size:12.5px; color:var(--plum-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:16px; }
+.admin-form input[type=text], .admin-form input[type=number], .admin-form textarea, .admin-form select{
+  display:block; width:100%; margin-top:7px; padding:12px 14px; border-radius:12px; border:1.5px solid rgba(52,23,46,.14);
+  font-family:var(--body); font-size:14.5px; font-weight:400; text-transform:none; letter-spacing:normal; outline:none;
+  transition:.25s; background:var(--cream-2); color:var(--plum);
+}
+.admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus{ border-color:var(--berry); box-shadow:0 0 0 4px rgba(194,24,91,.1); }
+.file-btn{
+  display:inline-flex; align-items:center; gap:8px; margin-top:7px; padding:11px 20px; border-radius:30px;
+  background:var(--blush-soft); color:var(--berry-dark); font-weight:700; font-size:13.5px; border:1.5px dashed var(--berry);
+}
+.file-btn input{ display:none; }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.img-preview{
+  border:1.5px dashed rgba(52,23,46,.18); border-radius:14px; padding:14px; margin:10px 0 18px;
+  color:var(--plum-soft); font-size:12.5px; background:var(--blush-soft);
+}
+.img-preview .empty-hint{ text-align:center; display:block; padding:6px 0; }
+.img-thumbs{ display:flex; flex-wrap:wrap; gap:10px; }
+.img-thumb{
+  position:relative; width:76px; height:76px; border-radius:10px; overflow:hidden; cursor:grab;
+  border:2px solid transparent; background:#fff; flex-shrink:0; transition:transform .2s, border-color .2s;
+}
+.img-thumb img{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+.img-thumb.dragging{ opacity:.4; }
+.img-thumb.drag-over{ border-color:var(--berry); transform:scale(1.04); }
+.img-thumb .cover-badge{
+  position:absolute; bottom:0; left:0; right:0; background:var(--berry); color:#fff; font-size:9px; font-weight:800;
+  text-align:center; letter-spacing:.05em; text-transform:uppercase; padding:2px 0; pointer-events:none;
+}
+.img-thumb .remove-thumb{
+  position:absolute; top:2px; right:2px; width:18px; height:18px; border-radius:50%; border:none;
+  background:rgba(52,23,46,.75); color:#fff; font-size:12px; line-height:1; cursor:pointer; display:flex;
+  align-items:center; justify-content:center;
+}
+.img-thumbs-hint{ width:100%; font-size:11px; color:var(--plum-soft); margin-top:8px; }
+
+/* ---------- modal gallery ---------- */
+.modal-gallery-strip{ display:flex; gap:8px; justify-content:center; margin:10px 0 4px; flex-wrap:wrap; }
+.modal-gallery-strip .gthumb{
+  width:44px; height:44px; border-radius:9px; overflow:hidden; cursor:pointer; border:2px solid transparent; opacity:.65; transition:.2s;
+}
+.modal-gallery-strip .gthumb.active{ border-color:var(--berry); opacity:1; }
+.modal-gallery-strip .gthumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.form-actions{ display:flex; gap:12px; margin-top:8px; }
+.form-actions .btn-primary, .form-actions .btn-secondary{ padding:13px 24px; font-size:14px; }
+
+.admin-list{ margin-top:36px; border-top:1px solid rgba(52,23,46,.1); padding-top:22px; }
+.admin-list h4{ font-family:var(--display); font-weight:600; font-size:15.5px; margin:20px 0 8px; color:var(--berry-dark); }
+.admin-list h4:first-child{ margin-top:0; }
+.admin-row{ display:flex; align-items:center; gap:14px; padding:9px 8px; border-radius:14px; transition:.2s; }
+.admin-row:hover{ background:var(--cream); }
+.admin-row .thumb{ width:44px; height:44px; border-radius:10px; overflow:hidden; background:var(--blush-soft); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.admin-row .thumb img{ width:100%; height:100%; object-fit:cover; }
+.admin-row .thumb svg{ width:32px; }
+.admin-row .meta{ flex:1; min-width:0; }
+.admin-row .meta .t{ font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.admin-row .meta .p{ font-size:12.5px; color:var(--plum-soft); }
+.admin-row .row-actions{ display:flex; gap:6px; flex-shrink:0; }
+.admin-row .row-actions button{ border:none; background:var(--blush-soft); color:var(--plum); width:32px; height:32px; border-radius:9px; font-size:14px; }
+.admin-row .row-actions button.del{ background:#fbdcdc; color:#b3261e; }
+.admin-empty{ text-align:center; color:var(--plum-soft); font-size:13.5px; padding:20px 0; }
+.backend-note{
+  margin-top:26px; padding:14px 16px; border-radius:14px; background:var(--lilac-soft); color:var(--plum);
+  font-size:12.5px; line-height:1.6;
+}
+
+/* ============================================================
+   MODAL
+============================================================ */
+.modal{
+  display:none; position:fixed; inset:0; background:rgba(52,23,46,.55); backdrop-filter:blur(4px);
+  align-items:center; justify-content:center; z-index:9999; padding:20px;
+}
+.modal-content{
+  background:#fff; width:100%; max-width:400px; border-radius:26px; padding:30px 28px 28px; text-align:center;
+  position:relative; animation:popIn .35s var(--ease);
+}
+@keyframes popIn{ from{ transform:scale(.92) translateY(10px); opacity:0; } to{ transform:scale(1) translateY(0); opacity:1; } }
+.modal-content .close{
+  position:absolute; right:18px; top:16px; font-size:22px; cursor:pointer; color:var(--plum-soft); line-height:1;
+}
+.modal-content .card-media{ border-radius:18px; margin-bottom:18px; }
+.modal-content h3{ font-family:var(--display); font-weight:600; font-size:22px; margin-bottom:6px; }
+.modal-content .price{ color:var(--berry-dark); font-weight:800; font-size:20px; margin-bottom:20px; }
+.modal-content .btn-primary{ width:100%; justify-content:center; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:980px){
+  .hero{ grid-template-columns:1fr; padding-top:150px; text-align:center; }
+  .hero-text p{ margin-left:auto; margin-right:auto; }
+  .hero-ctas, .hero-trust{ justify-content:center; }
+  .hero-visual{ height:380px; }
+  .feature-grid, .review-grid{ grid-template-columns:1fr; }
+}
+@media(max-width:760px){
+  nav{
+    position:fixed; top:0; right:0; height:100vh; width:min(78vw,300px); background:#fff;
+    flex-direction:column; align-items:flex-start; padding:100px 30px 30px; gap:6px;
+    box-shadow:-14px 0 40px rgba(0,0,0,.12); transform:translateX(100%); transition:transform .4s var(--ease);
+  }
+  nav.open{ transform:translateX(0); }
+  nav a{ width:100%; padding:14px 8px; font-size:16px; }
+  .burger{ display:flex; }
+  section{ padding:80px 6%; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <a href="#" class="logo">
+    <span class="strand"><span></span><span></span><span></span></span>
+    Crafted Aura
+  </a>
+  <nav id="navMenu">
+    <a href="#about">About</a>
+    <a href="#why">Why Us</a>
+    <a href="#collection">Collection</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+  <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <div class="eyebrow"><span class="beads"><span></span><span></span><span></span></span> Handmade in small batches</div>
+    <h1>Wear your <span class="accent">story</span>,<br>one bead at a time.</h1>
+    <p>Crafted Aura makes beaded and braided bracelets by hand — mismatched on purpose, made for the friends, birthdays and ordinary Tuesdays that deserve a little sparkle.</p>
+    <div class="hero-ctas">
+      <a href="#collection" class="btn-primary">Shop the Collection →</a>
+      <a href="#why" class="btn-secondary">Why Crafted Aura</a>
+    </div>
+    <div class="hero-trust">
+      <div>250+<span>Bracelets gifted</span></div>
+      <div>₹40<span>Starting price</span></div>
+      <div>100%<span>Handmade</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual" id="heroVisual">
+    <div class="hero-blob"></div>
+    <!-- generative bracelets injected by JS -->
+  </div>
+</section>
+
+<div class="braid" id="braid1"><svg viewBox="0 0 800 40" preserveAspectRatio="none">
+  <path d="M0 30 L20 10 L40 30 L60 10 L80 30 L100 10 L120 30 L140 10 L160 30 L180 10 L200 30 L220 10 L240 30 L260 10 L280 30 L300 10 L320 30 L340 10 L360 30 L380 10 L400 30 L420 10 L440 30 L460 10 L480 30 L500 10 L520 30 L540 10 L560 30 L580 10 L600 30 L620 10 L640 30 L660 10 L680 30 L700 10 L720 30 L740 10 L760 30 L780 10 L800 30" stroke="#C2185B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M0 10 L20 30 L40 10 L60 30 L80 10 L100 30 L120 10 L140 30 L160 10 L180 30 L200 10 L220 30 L240 10 L260 30 L280 10 L300 30 L320 10 L340 30 L360 10 L380 30 L400 10 L420 30 L440 10 L460 30 L480 10 L500 30 L520 10 L540 30 L560 10 L580 30 L600 10 L620 30 L640 10 L660 30 L680 10 L700 30 L720 10 L740 30 L760 10 L780 30 L800 10" stroke="#B08AD1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg></div>
+
+<!-- ================= ABOUT ================= -->
+<section class="about reveal" id="about">
+  <div class="about-wrap">
+    <div class="eyebrow" style="justify-content:center"><span class="beads"><span></span><span></span><span></span></span> Our Story</div>
+    <h2 style="font-family:var(--display);font-weight:600;font-size:clamp(28px,3.6vw,38px);margin-bottom:20px;">About <em style="color:var(--berry);font-style:italic;">Crafted Aura</em></h2>
+    <p>Crafted Aura creates beautiful handmade jewellery using premium beads, thread and charms — nothing mass-produced, nothing rushed. Every piece is knotted, strung and finished by hand.</p>
+    <p>Founded from a love of colour and craft, we make bracelets that are perfect for gifting or wearing every single day — because a little joy shouldn't need a special occasion.</p>
+  </div>
+</section>
+
+<div class="braid"><svg viewBox="0 0 800 40" preserveAspectRatio="none">
+  <path d="M0 30 L20 10 L40 30 L60 10 L80 30 L100 10 L120 30 L140 10 L160 30 L180 10 L200 30 L220 10 L240 30 L260 10 L280 30 L300 10 L320 30 L340 10 L360 30 L380 10 L400 30 L420 10 L440 30 L460 10 L480 30 L500 10 L520 30 L540 10 L560 30 L580 10 L600 30 L620 10 L640 30 L660 10 L680 30 L700 10 L720 30 L740 10 L760 30 L780 10 L800 30" stroke="#D9A441" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M0 10 L20 30 L40 10 L60 30 L80 10 L100 30 L120 10 L140 30 L160 10 L180 30 L200 10 L220 30 L240 10 L260 30 L280 10 L300 30 L320 10 L340 30 L360 10 L380 30 L400 10 L420 30 L440 10 L460 30 L480 10 L500 30 L520 10 L540 30 L560 10 L580 30 L600 10 L620 30 L640 10 L660 30 L680 10 L700 30 L720 10 L740 30 L760 10 L780 30 L800 10" stroke="#C2185B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg></div>
+
+<!-- ================= FEATURES ================= -->
+<section class="features reveal" id="why">
+  <div class="section-head">
+    <div class="eyebrow" style="justify-content:center"><span class="beads"><span></span><span></span><span></span></span> The Details</div>
+    <h2>Why choose <em>Crafted Aura?</em></h2>
+    <p>Small studio, big care — every strand is checked by hand before it reaches you.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon-ring">💖</div>
+      <h3>Handmade with Love</h3>
+      <p>Every bracelet is strung and knotted by hand, one at a time — never a factory line.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon-ring">🎁</div>
+      <h3>Perfect Gift</h3>
+      <p>Ready for birthdays, friendship day, or a just-because moment worth remembering.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon-ring">🌸</div>
+      <h3>Affordable Joy</h3>
+      <p>Beautiful handmade pieces starting at just ₹40 — pretty shouldn't be pricey.</p>
+    </div>
+  </div>
+</section>
+
+<div class="braid"><svg viewBox="0 0 800 40" preserveAspectRatio="none">
+  <path d="M0 30 L20 10 L40 30 L60 10 L80 30 L100 10 L120 30 L140 10 L160 30 L180 10 L200 30 L220 10 L240 30 L260 10 L280 30 L300 10 L320 30 L340 10 L360 30 L380 10 L400 30 L420 10 L440 30 L460 10 L480 30 L500 10 L520 30 L540 10 L560 30 L580 10 L600 30 L620 10 L640 30 L660 10 L680 30 L700 10 L720 30 L740 10 L760 30 L780 10 L800 30" stroke="#B08AD1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M0 10 L20 30 L40 10 L60 30 L80 10 L100 30 L120 10 L140 30 L160 10 L180 30 L200 10 L220 30 L240 10 L260 30 L280 10 L300 30 L320 10 L340 30 L360 10 L380 30 L400 10 L420 30 L440 10 L460 30 L480 10 L500 30 L520 10 L540 30 L560 10 L580 30 L600 10 L620 30 L640 10 L660 30 L680 10 L700 30 L720 10 L740 30 L760 10 L780 30 L800 10" stroke="#D9A441" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+</svg></div>
+
+<!-- ================= COLLECTION ================= -->
+<section class="collection reveal" id="collection">
+  <div class="section-head">
+    <div class="eyebrow" style="justify-content:center"><span class="beads"><span></span><span></span><span></span></span> Shop</div>
+    <h2>Our <em>Collection</em></h2>
+    <p>Each design below is generated fresh from our bead palette — just like the real thing, no two are ever quite the same.</p>
+  </div>
+
+  <div class="search-row">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="search" placeholder="Search bracelets...">
+  </div>
+
+  <div class="filter-row" id="filterRow"></div>
+
+  <div id="collectionContainer"></div>
+</section>
+
+<button class="admin-toggle" id="adminToggle" title="Owner panel — manage products">⚙</button>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews reveal" id="reviews">
+  <div class="section-head">
+    <div class="eyebrow" style="justify-content:center"><span class="beads"><span></span><span></span><span></span></span> Kind Words</div>
+    <h2>Loved by <em>our customers</em></h2>
+  </div>
+  <div class="review-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The colours are even prettier in person! Got so many compliments the same day I wore it."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:var(--berry)">A</div>
+        <div><div class="who">Ananya</div><div class="where">Chennai</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Ordered a set for my friend's birthday — beautifully packed and delivered right on time."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:var(--lilac)">M</div>
+        <div><div class="who">Meera</div><div class="where">Bengaluru</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Affordable and genuinely handmade — you can tell the difference. My go-to gift shop now."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:var(--gold)">S</div>
+        <div><div class="who">Sana</div><div class="where">Hyderabad</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOCIAL ================= -->
+<section class="social reveal" id="social">
+  <div class="section-head">
+    <div class="eyebrow" style="justify-content:center;color:var(--gold-soft)"><span class="beads"><span></span><span></span><span></span></span> Follow Along</div>
+    <h2>Follow <em>Crafted Aura</em></h2>
+    <p>New designs, behind-the-scenes making, and restock drops — first on Instagram and YouTube.</p>
+  </div>
+  <div class="social-btns">
+    <a href="https://www.instagram.com/crafted_auraa/" target="_blank" class="social-pill ig">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.25.07 1.62.07 4.81s-.01 3.56-.07 4.81c-.15 3.23-1.66 4.77-4.92 4.92-1.25.06-1.62.07-4.85.07s-3.6 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.25-.07-1.62-.07-4.81s.01-3.56.07-4.81C2.38 3.96 3.9 2.42 7.15 2.27 8.4 2.21 8.77 2.2 12 2.2zm0 3.38a6.42 6.42 0 100 12.84 6.42 6.42 0 000-12.84zm0 10.6a4.18 4.18 0 110-8.36 4.18 4.18 0 010 8.36zm6.67-10.85a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+      Follow on Instagram
+    </a>
+    <a href="https://www.youtube.com/@CraftedAurabylisha" target="_blank" class="social-pill yt">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.6 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>
+      Subscribe on YouTube
+    </a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact reveal" id="contact">
+  <div class="section-head">
+    <div class="eyebrow" style="justify-content:center"><span class="beads"><span></span><span></span><span></span></span> Get in Touch</div>
+    <h2>Contact <em>Us</em></h2>
+    <p>We'd love to hear from you 💖</p>
+  </div>
+  <div class="contact-links">
+    <a href="https://www.instagram.com/crafted_auraa/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      @crafted_auraa
+    </a>
+    <a href="https://www.youtube.com/@CraftedAurabylisha" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+      @CraftedAurabylisha
+    </a>
+    <a href="mailto:craftedaura@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 6l10 7 10-7"/></svg>
+      craftedaura@gmail.com
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Crafted Aura</div>
+  <p>Handmade bracelets, made with love in India · © 2026 Crafted Aura</p>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <div class="card-media" id="modalMedia"></div>
+    <div class="modal-gallery-strip" id="modalGallery"></div>
+    <h3 id="modalTitle"></h3>
+    <p class="card-desc" id="modalDesc" style="max-width:300px;margin:0 auto 10px;"></p>
+    <div class="price" id="modalPrice"></div>
+    <a href="#" target="_blank" class="btn-primary" id="whatsappBtn">Enquire on WhatsApp →</a>
+  </div>
+</div>
+
+<!-- ================= OWNER / ADMIN PANEL ================= -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-head">
+      <h3 id="formHeading">Add a Product</h3>
+      <span class="close" id="adminClose">&times;</span>
+    </div>
+    <p class="admin-sub">Everything you add here shows up instantly in the Collection, grouped by category.</p>
+
+    <form class="admin-form" id="productForm">
+      <input type="hidden" id="editId">
+
+      <label>Product Title
+        <input type="text" id="fTitle" required placeholder="e.g. Sunset Aura">
+      </label>
+
+      <label>Description
+        <textarea id="fDesc" rows="3" placeholder="A short line about this piece — materials, vibe, occasion..."></textarea>
+      </label>
+
+      <div class="form-row">
+        <label>Price (₹)
+          <input type="number" id="fPrice" min="0" required placeholder="150">
+        </label>
+        <label>Category
+          <input type="text" id="fCategory" list="categoryList" required placeholder="e.g. Beaded">
+          <datalist id="categoryList"></datalist>
+        </label>
+      </div>
+
+      <label>Product Photos
+        <span class="file-btn">📷 Upload images
+          <input type="file" id="fImage" accept="image/*" multiple>
+        </span>
+      </label>
+      <div class="img-preview" id="imgPreview">
+        <span class="empty-hint">No photos yet — a generated bracelet preview will be shown instead.</span>
+      </div>
+
+      <div class="form-row">
+        <label>Preview palette (used if no photo)
+          <select id="fPalette">
+            <option value="sunset">Sunset</option>
+            <option value="lilac">Lilac</option>
+            <option value="ocean">Ocean</option>
+            <option value="berry">Berry</option>
+            <option value="gold">Gold</option>
+            <option value="rose">Rosé</option>
+          </select>
+        </label>
+        <label>Charm
+          <select id="fCharm">
+            <option value="">None</option>
+            <option value="heart">Heart</option>
+            <option value="star">Star</option>
+            <option value="moon">Moon</option>
+            <option value="flower">Flower</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="saveBtn">Add Product</button>
+        <button type="button" class="btn-secondary" id="cancelEdit" style="display:none">Cancel Edit</button>
+      </div>
+    </form>
+
+    <div class="admin-list" id="adminList"></div>
+
+    <div class="backend-note" id="backendNote">
+      💡 This panel is ready to save to a real, free backend (Node + Express + MongoDB Atlas, hosted free on Render — see the <code>backend</code> folder). Until you deploy it and paste its URL into <code>API_BASE_URL</code> near the top of the script, it runs on demo data only, and nothing added here is saved between visits. The passcode gate is a simple placeholder, not real security — swap it for proper login once real customers are using the site.
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Crafted Aura — script
+   Includes the generative bead-bracelet SVG renderer (signature
+   visual: every card/hero bracelet is code-drawn from a palette,
+   echoing that every real one is handmade & one-of-a-kind).
+============================================================ */
+
+/* ============================================================
+   BACKEND CONNECTION
+   ------------------------------------------------------------
+   Leave blank to run in demo mode: the six sample bracelets
+   below are shown, and anything added in the owner panel is
+   only kept for this browser tab (resets on reload).
+
+   Once you've deployed the backend in the /backend folder (see
+   backend/README.md — free MongoDB Atlas + free Render hosting),
+   paste its URL here, e.g.:
+   const API_BASE_URL = 'https://crafted-aura-backend.onrender.com/api';
+============================================================ */
+const API_BASE_URL = 'https://crafted-aura-backend.onrender.com/api';
+let sessionPasscode = null;
+
+async function apiRequest(path, options = {}){
+  const res = await fetch(API_BASE_URL + path, {
+    ...options,
+    headers:{
+      'Content-Type':'application/json',
+      ...(sessionPasscode ? {'x-admin-passcode': sessionPasscode} : {}),
+      ...(options.headers || {})
+    }
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function normalize(p){
+  return {
+    id: p.id || p._id,
+    title: p.title, description: p.description || '', price: p.price,
+    category: p.category,
+    images: p.images && p.images.length ? p.images : (p.image ? [p.image] : []),
+    palette: p.palette || 'sunset', charm: p.charm || ''
+  };
+}
+
+const PALETTES = {
+  sunset:  ['#C2185B','#E8935F','#D9A441','#F1C6A0'],
+  lilac:   ['#B08AD1','#E3D4F0','#C2185B','#F1DBA6'],
+  ocean:   ['#5FA8C7','#B7DEE8','#34172E','#D9A441'],
+  berry:   ['#93123F','#C2185B','#F1DBA6','#FBDCE2'],
+  gold:    ['#D9A441','#F1DBA6','#FBDCE2','#C2185B'],
+  rose:    ['#FBDCE2','#C2185B','#B08AD1','#D9A441']
+};
+
+function braceletSVG(palette, charm, size=200){
+  const colors = PALETTES[palette] || PALETTES.sunset;
+  const rx = 66, ry = 40, cx = 100, cy = 88;
+  const beadCount = 20;
+  let beads = '';
+  for(let i=0;i<beadCount;i++){
+    const angle = (i/beadCount) * Math.PI * 2;
+    const x = cx + rx*Math.cos(angle);
+    const y = cy + ry*Math.sin(angle);
+    const r = 9 + (i%3===0?2:0);
+    const color = colors[i % colors.length];
+    beads += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${color}"/>`;
+    beads += `<circle cx="${(x-2.5).toFixed(1)}" cy="${(y-2.5).toFixed(1)}" r="${(r*0.32).toFixed(1)}" fill="#fff" opacity="0.55"/>`;
+  }
+  let charmShape = '';
+  const gx = cx, gy = cy+ry+2;
+  if(charm==='heart'){
+    charmShape = `<path d="M${gx} ${gy+22} C ${gx-20} ${gy+4}, ${gx-16} ${gy-12}, ${gx} ${gy-2} C ${gx+16} ${gy-12}, ${gx+20} ${gy+4}, ${gx} ${gy+22} Z" fill="#D9A441"/>`;
+  } else if(charm==='star'){
+    const pts = [];
+    for(let i=0;i<10;i++){
+      const a = (Math.PI/5)*i - Math.PI/2;
+      const rad = i%2===0 ? 16 : 7;
+      pts.push(`${(gx+rad*Math.cos(a)).toFixed(1)},${(gy+8+rad*Math.sin(a)).toFixed(1)}`);
+    }
+    charmShape = `<polygon points="${pts.join(' ')}" fill="#D9A441"/>`;
+  } else if(charm==='moon'){
+    charmShape = `<circle cx="${gx}" cy="${gy+10}" r="13" fill="#D9A441"/><circle cx="${gx+6}" cy="${gy+6}" r="12" fill="${'#FBF3EC'}"/>`;
+  } else if(charm==='flower'){
+    let petals='';
+    for(let i=0;i<5;i++){
+      const a=(Math.PI*2/5)*i;
+      const px=gx+9*Math.cos(a), py=gy+10+9*Math.sin(a);
+      petals+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#FBDCE2"/>`;
+    }
+    charmShape = petals + `<circle cx="${gx}" cy="${gy+10}" r="5" fill="#D9A441"/>`;
+  }
+  return `<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">${beads}${charmShape}</svg>`;
+}
+
+/* ---------- Hero visual: 3 floating bracelets ---------- */
+const heroVisual = document.getElementById('heroVisual');
+const heroConfigs = [
+  {palette:'sunset', charm:'heart', cls:'b1'},
+  {palette:'lilac', charm:'moon', cls:'b2'},
+  {palette:'gold', charm:'flower', cls:'b3'}
+];
+heroConfigs.forEach(cfg=>{
+  const div = document.createElement('div');
+  div.className = 'bracelet-float ' + cfg.cls;
+  div.innerHTML = braceletSVG(cfg.palette, cfg.charm);
+  heroVisual.appendChild(div);
+});
+// loose ambient beads
+const looseColors = ['#C2185B','#D9A441','#B08AD1','#FBDCE2'];
+for(let i=0;i<6;i++){
+  const b = document.createElement('div');
+  const size = 10 + Math.random()*14;
+  b.className = 'loose-bead';
+  b.style.width = size+'px';
+  b.style.height = size+'px';
+  b.style.left = (Math.random()*90)+'%';
+  b.style.top = (Math.random()*85)+'%';
+  b.style.background = looseColors[i%looseColors.length];
+  b.style.animationDelay = (Math.random()*3)+'s';
+  b.style.animationDuration = (4+Math.random()*3)+'s';
+  heroVisual.appendChild(b);
+}
+
+/* ============================================================
+   PRODUCTS — category-wise, owner-editable
+   Shape: {id, title, description, price, category, image, palette, charm}
+   `image` is a base64 data-URL from the admin upload, or null —
+   in which case the generated bracelet (palette + charm) is used.
+============================================================ */
+const DEMO_PRODUCTS = [
+  {id:'p1', title:'Sunset Aura', description:'Warm beaded strand in coral, gold and berry tones.', price:150, category:'Beaded', images:[], palette:'sunset', charm:''},
+  {id:'p2', title:'Moonlit Lilac', description:'Lilac beads with a tiny gold crescent moon charm.', price:180, category:'Charm', images:[], palette:'lilac', charm:'moon'},
+  {id:'p3', title:'Ocean Whisper', description:'Cool blues and plum for an everyday layered look.', price:150, category:'Beaded', images:[], palette:'ocean', charm:''},
+  {id:'p4', title:'Rosé Braid', description:'Hand-braided thread bracelet in dusty rose.', price:120, category:'Braided', images:[], palette:'rose', charm:''},
+  {id:'p5', title:'Golden Bloom', description:'Cream and gold beads with a soft flower charm.', price:200, category:'Charm', images:[], palette:'gold', charm:'flower'},
+  {id:'p6', title:'Berry Pop', description:'Bold berry beads finished with a gold heart charm.', price:160, category:'Charm', images:[], palette:'berry', charm:'heart'},
+];
+
+// Show the demo set immediately so the page never looks empty,
+// then swap in real data from the backend if one is configured.
+let PRODUCTS = [...DEMO_PRODUCTS];
+let activeCategory = 'all';
+
+async function loadProducts(){
+  if(!API_BASE_URL) return;
+  try{
+    const data = await apiRequest('/products');
+    PRODUCTS = data.map(normalize);
+    renderCollection();
+    if(document.getElementById('adminOverlay').classList.contains('open')){
+      refreshCategoryList();
+      renderAdminList();
+    }
+  }catch(err){
+    console.warn('Could not reach backend, showing demo products instead:', err.message);
+  }
+}
+
+function getCategories(){
+  return [...new Set(PRODUCTS.map(p=>p.category))];
+}
+
+/* ---------- Filter chips (built from live categories) ---------- */
+function renderChips(){
+  const row = document.getElementById('filterRow');
+  const cats = getCategories();
+  let html = `<button class="chip ${activeCategory==='all'?'active':''}" data-filter="all">All</button>`;
+  cats.forEach(c=>{
+    html += `<button class="chip ${activeCategory===c?'active':''}" data-filter="${c}">${c}</button>`;
+  });
+  row.innerHTML = html;
+  row.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      activeCategory = chip.dataset.filter;
+      renderCollection();
+    });
+  });
+}
+
+/* ---------- Card builder ---------- */
+function buildCard(p){
+  const card = document.createElement('div');
+  card.className = 'card';
+  const imgs = p.images || [];
+  let media;
+  if(imgs.length > 1){
+    media = `<img class="card-slide-img" src="${imgs[0]}" alt="${p.title}">
+      <div class="card-slide-dots">${imgs.map((_,i)=>`<span class="${i===0?'active':''}"></span>`).join('')}</div>`;
+  } else if(imgs.length === 1){
+    media = `<img src="${imgs[0]}" alt="${p.title}">`;
+  } else {
+    media = braceletSVG(p.palette, p.charm);
+  }
+  card.innerHTML = `
+    <div class="card-media">
+      <span class="tag">₹${p.price}</span>
+      ${media}
+    </div>
+    <div class="card-body">
+      <div class="kind">${p.category}</div>
+      <h3>${p.title}</h3>
+      ${p.description ? `<p class="card-desc">${p.description}</p>` : ''}
+      <div class="price">₹${p.price}</div>
+      <button onclick="viewProduct('${p.id}')">View & Enquire</button>
+    </div>`;
+  if(imgs.length > 1) startCardSlideshow(card, imgs);
+  return card;
+}
+
+/* ---------- Auto-slide product photos on the card itself ---------- */
+let cardSlideIntervals = [];
+function startCardSlideshow(card, imgs){
+  let i = 0;
+  const imgEl = card.querySelector('.card-slide-img');
+  const dots = card.querySelectorAll('.card-slide-dots span');
+  const id = setInterval(()=>{
+    i = (i + 1) % imgs.length;
+    imgEl.src = imgs[i];
+    dots.forEach((d,di)=> d.classList.toggle('active', di===i));
+  }, 2200);
+  cardSlideIntervals.push(id);
+}
+
+/* ---------- Category-wise collection render ---------- */
+function renderCollection(){
+  cardSlideIntervals.forEach(id => clearInterval(id));
+  cardSlideIntervals = [];
+  const container = document.getElementById('collectionContainer');
+  const searchVal = document.getElementById('search').value.trim().toLowerCase();
+  const cats = getCategories();
+  container.innerHTML = '';
+  let shown = 0;
+
+  cats.forEach(cat=>{
+    if(activeCategory !== 'all' && activeCategory !== cat) return;
+    const items = PRODUCTS.filter(p => p.category === cat && p.title.toLowerCase().includes(searchVal));
+    if(items.length === 0) return;
+    shown += items.length;
+
+    const block = document.createElement('div');
+    block.className = 'category-block reveal show';
+    const heading = document.createElement('h3');
+    heading.className = 'category-title';
+    heading.innerHTML = `${cat} <span class="count">${items.length}</span>`;
+    const grid = document.createElement('div');
+    grid.className = 'product-grid';
+    items.forEach(p => grid.appendChild(buildCard(p)));
+    block.appendChild(heading);
+    block.appendChild(grid);
+    container.appendChild(block);
+  });
+
+  if(shown === 0){
+    container.innerHTML = `<p class="empty-state">No bracelets found here yet — try a different search or category.</p>`;
+  }
+  renderChips();
+}
+renderCollection();
+loadProducts();
+
+/* ---------- Search ---------- */
+document.getElementById('search').addEventListener('keyup', renderCollection);
+
+/* ---------- Modal ---------- */
+function setModalImage(p, index){
+  const imgs = p.images || [];
+  const media = imgs.length ? `<img src="${imgs[index]}" alt="${p.title}">` : braceletSVG(p.palette, p.charm);
+  document.getElementById('modalMedia').innerHTML = media;
+  document.querySelectorAll('.modal-gallery-strip .gthumb').forEach((el,i)=>{
+    el.classList.toggle('active', i===index);
+  });
+}
+
+function viewProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('modal').style.display = 'flex';
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalDesc').textContent = p.description || '';
+  document.getElementById('modalPrice').textContent = '₹'+p.price;
+
+  const imgs = p.images || [];
+  setModalImage(p, 0);
+
+  const gallery = document.getElementById('modalGallery');
+  if(imgs.length > 1){
+    gallery.innerHTML = imgs.map((src,i)=>`<div class="gthumb${i===0?' active':''}" onclick="setModalImageFor('${p.id}',${i})"><img src="${src}" alt=""></div>`).join('');
+  } else {
+    gallery.innerHTML = '';
+  }
+
+  const msg = "Hi Crafted Aura,%0A%0AI am interested in:%0A" + p.title + "%0APrice: ₹" + p.price + "%0A%0APlease share more details.";
+  document.getElementById('whatsappBtn').href = "https://wa.me/91YOURNUMBER?text=" + msg;
+}
+
+function setModalImageFor(id, index){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p) setModalImage(p, index);
+}
+document.getElementById('closeModal').onclick = ()=> document.getElementById('modal').style.display='none';
+window.addEventListener('click', (e)=>{
+  if(e.target === document.getElementById('modal')) document.getElementById('modal').style.display='none';
+});
+
+/* ============================================================
+   OWNER / ADMIN PANEL — add / edit / delete products
+   ------------------------------------------------------------
+   Demo mode (API_BASE_URL blank): checked against a local
+   passcode, changes only live in this browser tab.
+   Connected mode: the passcode is sent as a header on every
+   write request and checked by the server (see backend/server.js
+   requireAdmin) — that's the real gate once a backend exists.
+============================================================ */
+const ADMIN_PASSCODE_DEMO = 'aura2026';
+
+const adminOverlay = document.getElementById('adminOverlay');
+document.getElementById('adminToggle').addEventListener('click', async ()=>{
+  const code = prompt('Owner passcode:');
+  if(code === null) return;
+  if(!API_BASE_URL && code !== ADMIN_PASSCODE_DEMO){
+    alert('Incorrect passcode.');
+    return;
+  }
+  sessionPasscode = code;
+  adminOverlay.classList.add('open');
+  if(API_BASE_URL) await loadProducts();
+  refreshCategoryList();
+  renderAdminList();
+});
+document.getElementById('adminClose').onclick = ()=> adminOverlay.classList.remove('open');
+window.addEventListener('click', (e)=>{ if(e.target === adminOverlay) adminOverlay.classList.remove('open'); });
+
+/* ============================================================
+   MULTI-IMAGE UPLOAD — compress, preview, drag-to-reorder
+   ------------------------------------------------------------
+   pendingImages holds the base64 photos for whatever product is
+   currently being added/edited. The FIRST image in the array is
+   always the cover photo shown on cards — drag any thumbnail to
+   the front to make it the cover.
+============================================================ */
+let pendingImages = [];
+
+function resizeImage(file, size = 900, quality = 0.85){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      const img = new Image();
+      img.onload = ()=>{
+        // Scale the photo to fit inside a square canvas (no cropping),
+        // then center it on a soft branded background — every stored
+        // photo comes out the same shape, so cards never show gaps
+        // or awkward crops, no matter what the original photo looked like.
+        const scale = Math.min(size / img.width, size / img.height);
+        const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FCE9EC'; // matches --blush-soft
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderImageThumbs(){
+  const box = document.getElementById('imgPreview');
+  if(pendingImages.length === 0){
+    box.innerHTML = '<span class="empty-hint">No photos yet — a generated bracelet preview will be shown instead.</span>';
+    return;
+  }
+  box.innerHTML = `<div class="img-thumbs">${pendingImages.map((src,i)=>`
+    <div class="img-thumb" draggable="true" data-index="${i}">
+      <img src="${src}" alt="photo ${i+1}">
+      ${i===0 ? '<span class="cover-badge">Cover</span>' : ''}
+      <button type="button" class="remove-thumb" data-remove="${i}" title="Remove">&times;</button>
+    </div>`).join('')}
+    <div class="img-thumbs-hint">Drag a photo to the front to make it the cover shown on the card.</div>
+  </div>`;
+
+  // remove buttons
+  box.querySelectorAll('.remove-thumb').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      pendingImages.splice(Number(btn.dataset.remove), 1);
+      renderImageThumbs();
+    });
+  });
+
+  // drag-to-reorder
+  let dragFrom = null;
+  box.querySelectorAll('.img-thumb').forEach(thumb=>{
+    thumb.addEventListener('dragstart', ()=>{
+      dragFrom = Number(thumb.dataset.index);
+      thumb.classList.add('dragging');
+    });
+    thumb.addEventListener('dragend', ()=> thumb.classList.remove('dragging'));
+    thumb.addEventListener('dragover', e=>{ e.preventDefault(); thumb.classList.add('drag-over'); });
+    thumb.addEventListener('dragleave', ()=> thumb.classList.remove('drag-over'));
+    thumb.addEventListener('drop', e=>{
+      e.preventDefault();
+      thumb.classList.remove('drag-over');
+      const dragTo = Number(thumb.dataset.index);
+      if(dragFrom === null || dragFrom === dragTo) return;
+      const [moved] = pendingImages.splice(dragFrom, 1);
+      pendingImages.splice(dragTo, 0, moved);
+      renderImageThumbs();
+    });
+  });
+}
+
+document.getElementById('fImage').addEventListener('change', async e=>{
+  const files = Array.from(e.target.files || []);
+  if(!files.length) return;
+  for(const file of files){
+    try{
+      const dataUrl = await resizeImage(file);
+      pendingImages.push(dataUrl);
+    }catch(err){
+      console.warn('Could not process an image:', err.message);
+    }
+  }
+  renderImageThumbs();
+  e.target.value = ''; // allow re-selecting the same file(s) later
+});
+
+function refreshCategoryList(){
+  const list = document.getElementById('categoryList');
+  list.innerHTML = getCategories().map(c=>`<option value="${c}">`).join('');
+}
+
+function resetForm(){
+  document.getElementById('productForm').reset();
+  document.getElementById('editId').value = '';
+  pendingImages = [];
+  renderImageThumbs();
+  document.getElementById('saveBtn').textContent = 'Add Product';
+  document.getElementById('cancelEdit').style.display = 'none';
+  document.getElementById('formHeading').textContent = 'Add a Product';
+}
+
+document.getElementById('cancelEdit').addEventListener('click', resetForm);
+
+document.getElementById('productForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const editId = document.getElementById('editId').value;
+  const title = document.getElementById('fTitle').value.trim();
+  const category = document.getElementById('fCategory').value.trim();
+  if(!title || !category) return;
+
+  const payload = {
+    title,
+    description: document.getElementById('fDesc').value.trim(),
+    price: Number(document.getElementById('fPrice').value) || 0,
+    category,
+    palette: document.getElementById('fPalette').value,
+    charm: document.getElementById('fCharm').value,
+    images: pendingImages
+  };
+
+  try{
+    if(API_BASE_URL){
+      const saved = editId
+        ? await apiRequest('/products/' + editId, { method:'PUT', body: JSON.stringify(payload) })
+        : await apiRequest('/products', { method:'POST', body: JSON.stringify(payload) });
+      const normalized = normalize(saved);
+      if(editId){
+        const idx = PRODUCTS.findIndex(p=>p.id===editId);
+        if(idx > -1) PRODUCTS[idx] = normalized;
+      } else {
+        PRODUCTS.push(normalized);
+      }
+    } else {
+      if(editId){
+        const idx = PRODUCTS.findIndex(p=>p.id===editId);
+        PRODUCTS[idx] = { id: editId, ...payload };
+      } else {
+        PRODUCTS.push({ id: 'p' + Date.now(), ...payload });
+      }
+    }
+    resetForm();
+    refreshCategoryList();
+    renderAdminList();
+    renderCollection();
+  }catch(err){
+    alert('Could not save this product: ' + err.message);
+  }
+});
+
+function editProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('editId').value = p.id;
+  document.getElementById('fTitle').value = p.title;
+  document.getElementById('fDesc').value = p.description || '';
+  document.getElementById('fPrice').value = p.price;
+  document.getElementById('fCategory').value = p.category;
+  document.getElementById('fPalette').value = p.palette || 'sunset';
+  document.getElementById('fCharm').value = p.charm || '';
+  pendingImages = [...(p.images || [])];
+  renderImageThumbs();
+  document.getElementById('saveBtn').textContent = 'Update Product';
+  document.getElementById('cancelEdit').style.display = 'inline-flex';
+  document.getElementById('formHeading').textContent = 'Edit Product';
+  document.querySelector('.admin-panel').scrollTop = 0;
+}
+
+async function deleteProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`Delete "${p.title}"? This can't be undone.`)) return;
+  try{
+    if(API_BASE_URL) await apiRequest('/products/' + id, { method:'DELETE' });
+    PRODUCTS = PRODUCTS.filter(x=>x.id!==id);
+    refreshCategoryList();
+    renderAdminList();
+    renderCollection();
+  }catch(err){
+    alert('Could not delete this product: ' + err.message);
+  }
+}
+
+function renderAdminList(){
+  const list = document.getElementById('adminList');
+  const cats = getCategories();
+  if(cats.length === 0){
+    list.innerHTML = '<p class="admin-empty">No products yet — add your first one above.</p>';
+    return;
+  }
+  let html = '';
+  cats.forEach(cat=>{
+    const items = PRODUCTS.filter(p=>p.category===cat);
+    html += `<h4>${cat} · ${items.length}</h4>`;
+    items.forEach(p=>{
+      const thumb = (p.images && p.images.length) ? `<img src="${p.images[0]}" alt="">` : braceletSVG(p.palette, p.charm);
+      html += `
+        <div class="admin-row">
+          <div class="thumb">${thumb}</div>
+          <div class="meta">
+            <div class="t">${p.title}</div>
+            <div class="p">₹${p.price}</div>
+          </div>
+          <div class="row-actions">
+            <button onclick="editProduct('${p.id}')" title="Edit">✎</button>
+            <button class="del" onclick="deleteProduct('${p.id}')" title="Delete">🗑</button>
+          </div>
+        </div>`;
+    });
+  });
+  list.innerHTML = html;
+}
+
+/* ---------- Scroll reveal ---------- */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('show'); });
+},{threshold:0.15});
+document.querySelectorAll('.reveal, .braid').forEach(el=>observer.observe(el));
+
+/* ---------- Header scroll state + active nav ---------- */
+const header = document.getElementById('siteHeader');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 30);
+  document.getElementById('topBtn').style.display = window.scrollY > 400 ? 'flex' : 'none';
+  let current = '';
+  sections.forEach(sec=>{
+    if(window.scrollY >= sec.offsetTop - 160) current = sec.id;
+  });
+  navLinks.forEach(link=>{
+    link.classList.toggle('active', link.getAttribute('href') === '#'+current);
+  });
+});
+
+/* ---------- Smooth scroll + close mobile nav ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const targetId = this.getAttribute('href');
+    const target = document.querySelector(targetId);
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth'});
+      document.getElementById('navMenu').classList.remove('open');
+    }
+  });
+});
+
+/* ---------- Mobile menu ---------- */
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.getElementById('navMenu').classList.toggle('open');
+});
+
+/* ---------- Back to top ---------- */
+document.getElementById('topBtn').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>
